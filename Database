@@ -1,0 +1,28 @@
+CREATE DATABASE pulsetech_news 
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE pulsetech_news;
+
+CREATE TABLE articles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title TEXT NOT NULL,
+  content MEDIUMTEXT,
+  excerpt TEXT,
+  image_url TEXT,
+  category VARCHAR(100),
+  publish_date DATE,
+  source_url VARCHAR(768),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_source_url (source_url(255))
+);
+
+CREATE USER 'pulsetech_user'@'localhost' 
+IDENTIFIED BY 'pulsetech123';
+
+GRANT ALL PRIVILEGES ON pulsetech_news.* TO 'pulsetech_user'@'localhost';
+
+ALTER USER 'pulsetech_user'@'localhost' 
+IDENTIFIED WITH mysql_native_password 
+BY 'pulsetech123';
+
+FLUSH PRIVILEGES;
